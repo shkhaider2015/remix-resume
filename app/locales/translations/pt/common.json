@@ -6,5 +6,15 @@
         "work": "Trabalho",
         "blog": "Blog",
         "contacts": "Contatos"
+    },
+    "resume_tabs": {
+        "experience": "Experiência",
+        "education": "Educação",
+        "about_me": "Sobre mim",
+        "skills": "Habilidades",
+        "certification": "Certificações"
+    },
+    "others": {
+        "download_pdf": "Baixar PDF"
     }
 }

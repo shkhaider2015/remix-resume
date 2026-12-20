@@ -6,5 +6,15 @@
         "work": "الأعمال",
         "blog": "المدونة",
         "contacts": "جهات الاتصال"
+    },
+    "resume_tabs": {
+        "experience": "الخبرة",
+        "education": "التعليم",
+        "about_me": "عني",
+        "skills": "المهارات",
+        "certification": "الشهادات"
+    },
+    "others": {
+        "download_pdf": "تحميل PDF"
     }
 }

@@ -6,5 +6,15 @@
         "work": "Arbeten",
         "blog": "Blogg",
         "contacts": "Kontakter"
+    },
+    "resume_tabs": {
+        "experience": "Erfarenhet",
+        "education": "Utbildning",
+        "about_me": "Om mig",
+        "skills": "Färdigheter",
+        "certification": "Certifieringar"
+    },
+    "others": {
+        "download_pdf": "Ladda ner PDF"
     }
 }
