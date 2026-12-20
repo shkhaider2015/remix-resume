@@ -6,5 +6,15 @@
         "work": "작업",
         "blog": "블로그",
         "contacts": "연락처"
+    },
+    "resume_tabs": {
+        "experience": "경험",
+        "education": "교육",
+        "about_me": "내 소개",
+        "skills": "기술",
+        "certification": "인증"
+    },
+    "others": {
+        "download_pdf": "PDF 다운로드"
     }
 }

@@ -28,10 +28,11 @@ Every real page lives under a `$lang` segment using Remix flat-file routes (`app
 - `root.tsx` only revalidates when `lang` changes, sets `<html lang dir>` (RTL for `ar`/`ur`), and emits canonical (always the `/en/...` URL) + `hreflang` alternates for all locales, plus Person/WebSite JSON-LD and global OG/Twitter tags.
 
 ### i18n (remix-i18next)
-- Config: `app/locales/i18n.ts` (shared), `app/locales/i18next.server.ts` (server, fs backend), `app/entry.client.tsx` (client, http backend).
-- Each route declares its namespace via `export const handle = { i18n: "<ns>" }`; `root.tsx` uses `common`.
-- Server loaders call `i18next.getFixedT(locale, "<ns>")` and return translated strings (including `meta` used by `export const meta`).
-- **Translations exist in two places**: `app/locales/translations/{lng}/{ns}.json` (read by the server; included in the Netlify function via `netlify.toml`) and `public/locales/translations/{lng}/{ns}.json` (fetched by the client). These are currently not identical — when editing translation content, update both copies.
+- **Translations are server-side only.** The single source is `app/locales/translations/{lng}/{ns}.json` (read with the fs backend; included in the Netlify function via `netlify.toml`). There is no `public/locales` copy and no client HTTP backend.
+- Config: `app/locales/i18n.ts` (shared), `app/locales/i18next.server.ts` (server), `app/entry.server.tsx` (SSR instance), `app/entry.client.tsx` (client instance, starts empty).
+- Server loaders call `i18next.getFixedT(locale, "<ns>")` and return translated strings as loader data (including `meta` used by `export const meta`). Prefer this for page content.
+- Client components may call `useTranslation()` only for namespaces listed in `CLIENT_NAMESPACES` (`app/locales/resources.server.ts`, currently just `common`). The root loader ships those bundles and `root.tsx` registers them with `addResourceBundle` before children render. To use another namespace with `t()` in a component, add it to `CLIENT_NAMESPACES`, or pass the string down from the loader instead.
+- Each route declares its namespace via `export const handle = { i18n: "<ns>" }` so the SSR instance preloads it.
 
 ### Content sources
 - **Blog posts are not in a CMS/DB**: they are stored in the `blog` namespace JSON under `data.items` (each with a `slug` and a `content` block array rendered by `$lang.blog.$slug.tsx`, with `CodeBlock`/Prism for code). Slugs must match across locales.

@@ -29,6 +29,7 @@ import { useChangeLanguage } from "remix-i18next/react";
 import { useTranslation } from "react-i18next";
 import { getLocaleFromUrl } from "./utils/functions/functions.server";
 import SelectLanguage from "./components/SelectLanguage/SelectLanguage";
+import { getClientResources } from "./locales/resources.server";
 
 export const shouldRevalidate = ({ currentParams, nextParams }: any) => {
   return currentParams.lang !== nextParams.lang;
@@ -46,9 +47,11 @@ export const loader: LoaderFunction = async ({
   const url = new URL(request.url);
   const theme = getThemeFromCookies(request);
   let locale = getLocaleFromUrl(request);
+  const i18nResources = await getClientResources(locale);
 
   return json({
     theme,
+    i18nResources,
     ENV: {
       GOOGLE_TAG_ID: process.env.GOOGLE_TAG_ID,
     },
@@ -109,9 +112,18 @@ export let handle = {
 };
 
 function App() {
-  const { theme, ENV, locale, url, pathname } = useLoaderData<typeof loader>();
+  const { theme, ENV, locale, url, pathname, i18nResources } =
+    useLoaderData<typeof loader>();
   // Get the locale from the loader
   let { i18n } = useTranslation();
+
+  // Translations come only from the server: register this locale's bundles
+  // synchronously, before child components call t(), so hydration matches SSR.
+  for (const [ns, resources] of Object.entries(i18nResources)) {
+    if (!i18n.hasResourceBundle(locale, ns)) {
+      i18n.addResourceBundle(locale, ns, resources, true, true);
+    }
+  }
 
   useChangeLanguage(locale);
 

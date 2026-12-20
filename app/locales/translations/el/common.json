@@ -6,5 +6,15 @@
         "work": "Έργα",
         "blog": "Ιστολόγιο",
         "contacts": "Επικοινωνία"
+    },
+    "resume_tabs": {
+        "experience": "Εμπειρία",
+        "education": "Εκπαίδευση",
+        "about_me": "Σχετικά με εμένα",
+        "skills": "Δεξιότητες",
+        "certification": "Πιστοποιήσεις"
+    },
+    "others": {
+        "download_pdf": "Λήψη PDF"
     }
 }

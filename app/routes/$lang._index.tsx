@@ -7,7 +7,6 @@ import { useTheme } from "~/context/theme";
 import i18next from "~/locales/i18next.server";
 import { IServerProps } from "~/utils/interfaces/routes";
 import { getLocaleFromUrl } from "~/utils/functions/functions.server";
-import { useTranslation } from "react-i18next";
 import { CITY_3D_URL } from "~/assets/constants";
 
 export const links: LinksFunction = () => [
@@ -37,6 +36,7 @@ export const loader: LoaderFunction = async ({ request }) => {
       description: t("data.description"),
       cta: t("data.cta"),
       cityLink: t("data.city_link"),
+      profilePictureAlt: t("others.profile_picture_alt"),
     },
     meta: {
       title: t("meta.title"),
@@ -53,9 +53,8 @@ export let handle = {
   i18n: "home",
 };
 
-const ProfilePicture = () => {
+const ProfilePicture = ({ alt }: { alt: string }) => {
   const { theme } = useTheme();
-  const { t } = useTranslation("home");
   const isLightMode = theme === "light";
 
   return (
@@ -66,7 +65,7 @@ const ProfilePicture = () => {
       />
       <img
         src={isLightMode ? ProfilePictreLight : ProfilePictreDark}
-        alt={t("others.profile_picture_alt")}
+        alt={alt}
       />
     </picture>
   );
@@ -103,7 +102,7 @@ export default function Index() {
       <div className="home-section home-right">
         <div className="circle">
           <div className="inner-circle">
-            <ProfilePicture />
+            <ProfilePicture alt={data.profilePictureAlt} />
           </div>
         </div>
       </div>
